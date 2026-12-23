@@ -1,0 +1,20 @@
+name: PC Virtual Tailscale
+
+on:
+  workflow_dispatch:
+
+jobs:
+  conectar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conectar ao Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          authkey: ${{ secrets.TAILSCALE_AUTHKEY }}
+
+      - name: Verificar conexão
+        run: |
+          echo "Tailscale conectado!"
+          tailscale status
+          echo "IP do computador:"
+          tailscale ip -4
